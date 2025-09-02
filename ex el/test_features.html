@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature Test - Table Name & Total Sales</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+        }
+        .number-display {
+            font-family: monospace;
+            font-size: 16px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Feature Test: Table Name Saving & Total Sales Comma Formatting</h1>
+    
+    <div class="test-section">
+        <h2>📝 Test 1: Table Name Saving</h2>
+        <p>This test verifies that table names are saved when changed in the settings modal.</p>
+        
+        <div>
+            <label for="testTableName">Table Name:</label>
+            <input type="text" id="testTableName" value="Test Table" onchange="testTableNameChange()" onblur="testTableNameChange()">
+            <button onclick="testTableNameChange()">Update Name</button>
+        </div>
+        
+        <div id="tableNameResult" class="test-result info">
+            Ready to test table name saving...
+        </div>
+        
+        <h3>Expected Behavior:</h3>
+        <ul>
+            <li>✅ Table name should save when you change the input and click away (onblur)</li>
+            <li>✅ Table name should save when you change the input and press Enter (onchange)</li>
+            <li>✅ Table name should save when you click the "Update Name" button</li>
+            <li>✅ Page title should update to reflect the new table name</li>
+            <li>✅ Success notification should appear</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>💰 Test 2: Total Sales Comma Formatting</h2>
+        <p>This test verifies that total sales numbers are formatted with commas for thousands.</p>
+        
+        <div>
+            <label for="testNumber">Enter a number:</label>
+            <input type="text" id="testNumber" value="1234.56" oninput="testNumberFormatting()">
+        </div>
+        
+        <div class="number-display">
+            <strong>Formatted Result:</strong> <span id="formattedNumber">1,234.56</span>
+        </div>
+        
+        <div id="numberResult" class="test-result info">
+            Ready to test number formatting...
+        </div>
+        
+        <h3>Test Cases:</h3>
+        <button onclick="testSpecificNumber('1234')">Test: 1,234</button>
+        <button onclick="testSpecificNumber('12345.67')">Test: 12,345.67</button>
+        <button onclick="testSpecificNumber('1234567.89')">Test: 1,234,567.89</button>
+        <button onclick="testSpecificNumber('1000000')">Test: 1,000,000</button>
+        
+        <h3>Expected Behavior:</h3>
+        <ul>
+            <li>✅ Numbers should display with commas for thousands separators</li>
+            <li>✅ Decimal places should be preserved (2 decimal places for totals)</li>
+            <li>✅ Formatting should work for any number ≥ 1,000</li>
+            <li>✅ Formatting should work for numbers with decimals</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>🔗 Integration Test</h2>
+        <p>To test these features in the actual application:</p>
+        <ol>
+            <li>Open the Excel Editor application</li>
+            <li>Open any existing table or create a new one</li>
+            <li>Click the "Settings" button (⚙️ icon)</li>
+            <li>Go to the "Edit" tab</li>
+            <li>Change the table name and verify it saves</li>
+            <li>Add some numbers to number columns</li>
+            <li>Set a column type to "Total Sales"</li>
+            <li>Verify the total displays with comma formatting</li>
+        </ol>
+    </div>
+
+    <script>
+        function testTableNameChange() {
+            const input = document.getElementById('testTableName');
+            const result = document.getElementById('tableNameResult');
+            
+            if (input.value.trim() === '') {
+                result.className = 'test-result error';
+                result.textContent = '❌ Error: Table name cannot be empty';
+                return;
+            }
+            
+            // Simulate the update process
+            result.className = 'test-result info';
+            result.textContent = '⏳ Updating table name...';
+            
+            setTimeout(() => {
+                result.className = 'test-result success';
+                result.textContent = '✅ Table name updated successfully! Page title would be: "' + input.value + ' - Excel Editor"';
+                
+                // Update page title to simulate the real behavior
+                document.title = input.value + ' - Excel Editor';
+            }, 1000);
+        }
+        
+        function testNumberFormatting() {
+            const input = document.getElementById('testNumber');
+            const formattedSpan = document.getElementById('formattedNumber');
+            const result = document.getElementById('numberResult');
+            
+            let value = input.value;
+            
+            // Clean the input (same logic as in the real app)
+            value = value.replace(/[^0-9,.]/g, '');
+            
+            // Handle decimal points
+            const parts = value.split('.');
+            if (parts.length > 2) {
+                value = parts[0] + '.' + parts.slice(1).join('');
+            }
+            
+            // Format with commas
+            if (value && !value.includes('.')) {
+                const numValue = parseFloat(value.replace(/,/g, ''));
+                if (!isNaN(numValue)) {
+                    value = numValue.toLocaleString('en-US');
+                }
+            } else if (value.includes('.')) {
+                const wholePart = value.split('.')[0].replace(/,/g, '');
+                const decimalPart = value.split('.')[1] || '';
+                const numValue = parseFloat(wholePart);
+                if (!isNaN(numValue)) {
+                    value = numValue.toLocaleString('en-US') + '.' + decimalPart;
+                }
+            }
+            
+            formattedSpan.textContent = value;
+            
+            // Test total sales formatting (2 decimal places)
+            const numValue = parseFloat(value.replace(/,/g, ''));
+            if (!isNaN(numValue) && numValue > 0) {
+                const totalSalesFormat = numValue.toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+                result.className = 'test-result success';
+                result.textContent = '✅ Number formatted successfully! Total Sales format: ' + totalSalesFormat;
+            } else {
+                result.className = 'test-result error';
+                result.textContent = '❌ Invalid number format';
+            }
+        }
+        
+        function testSpecificNumber(number) {
+            const input = document.getElementById('testNumber');
+            input.value = number;
+            testNumberFormatting();
+        }
+        
+        // Initialize the test
+        testNumberFormatting();
+    </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mode Table Test</title>
+    <style>
+        :root {
+            --bg-primary: #f8f9fc;
+            --bg-secondary: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #6c757d;
+            --border-color: #e1e8ed;
+            --accent-color: #3498db;
+            --success-color: #27ae60;
+            --hover-bg: #f8f9fc;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --shadow-light: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border-color: #404040;
+            --accent-color: #4dabf7;
+            --success-color: #51cf66;
+            --hover-bg: #3a3a3a;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            --shadow-light: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .table-container {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #excelTable {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+            transition: background-color 0.3s ease;
+        }
+
+        #excelTable th,
+        #excelTable td {
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            text-align: left;
+            min-width: 120px;
+            position: relative;
+            transition: border-color 0.3s ease;
+        }
+
+        #excelTable th {
+            background: var(--hover-bg) !important;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .cell {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .number-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text-primary);
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: inherit;
+            transition: color 0.3s ease;
+        }
+
+        .total-sales-cell {
+            background-color: var(--success-color) !important;
+            color: var(--bg-secondary) !important;
+            font-weight: 600;
+            text-align: right;
+            border: 1px solid var(--success-color);
+            opacity: 0.9;
+        }
+
+        .total-sales-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--bg-secondary);
+        }
+
+        .row-header {
+            background: var(--hover-bg) !important;
+            text-align: center;
+            font-weight: 600;
+            width: 50px;
+            min-width: 50px;
+            max-width: 50px;
+            transition: background-color 0.3s ease;
+        }
+
+        .corner-cell {
+            background: var(--hover-bg) !important;
+            width: 50px;
+            min-width: 50px;
+            max-width: 50px;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-btn {
+            background: var(--accent-color);
+            color: var(--bg-secondary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            background: var(--accent-color);
+            opacity: 0.9;
+        }
+
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .light-status {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .dark-status {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <h1>🌙 Dark Mode Table Test</h1>
+    
+    <button class="toggle-btn" onclick="toggleDarkMode()" id="darkModeBtn">
+        🌙 Toggle Dark Mode
+    </button>
+    
+    <div id="status" class="status light-status">
+        Current Mode: Light Mode
+    </div>
+    
+    <div class="table-container">
+        <table id="excelTable">
+            <thead>
+                <tr>
+                    <th class="corner-cell"></th>
+                    <th>Column A</th>
+                    <th>Column B</th>
+                    <th>Column C</th>
+                    <th>Total Sales</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="row-header">1</td>
+                    <td class="cell">Sample Text</td>
+                    <td class="cell">
+                        <input type="text" class="number-input" value="1,234.56">
+                    </td>
+                    <td class="cell">
+                        <input type="text" class="number-input" value="2,345.67">
+                    </td>
+                    <td class="total-sales-cell">
+                        <span class="total-sales-value">3,580.23</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="row-header">2</td>
+                    <td class="cell">Another Text</td>
+                    <td class="cell">
+                        <input type="text" class="number-input" value="5,678.90">
+                    </td>
+                    <td class="cell">
+                        <input type="text" class="number-input" value="1,234.56">
+                    </td>
+                    <td class="total-sales-cell">
+                        <span class="total-sales-value">6,913.46</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="row-header">3</td>
+                    <td class="cell">More Data</td>
+                    <td class="cell">
+                        <input type="text" class="number-input" value="9,876.54">
+                    </td>
+                    <td class="cell">
+                        <input type="text" class="number-input" value="3,210.98">
+                    </td>
+                    <td class="total-sales-cell">
+                        <span class="total-sales-value">13,087.52</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            const isDarkMode = document.documentElement.getAttribute('data-theme') === 'dark';
+            const newMode = !isDarkMode;
+            
+            if (newMode) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('darkMode', 'true');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('darkMode', 'false');
+            }
+            
+            updateStatus(newMode);
+        }
+
+        function updateStatus(isDark) {
+            const status = document.getElementById('status');
+            const btn = document.getElementById('darkModeBtn');
+            
+            if (isDark) {
+                status.textContent = 'Current Mode: Dark Mode';
+                status.className = 'status dark-status';
+                btn.textContent = '☀️ Toggle Light Mode';
+            } else {
+                status.textContent = 'Current Mode: Light Mode';
+                status.className = 'status light-status';
+                btn.textContent = '🌙 Toggle Dark Mode';
+            }
+        }
+
+        // Load saved preference
+        document.addEventListener('DOMContentLoaded', function() {
+            const isDarkMode = localStorage.getItem('darkMode') === 'true';
+            if (isDarkMode) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                updateStatus(true);
+            }
+        });
+    </script>
+</body>
+</html>
